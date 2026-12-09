@@ -4,7 +4,7 @@
   <author></author>
   <copyright></copyright>
   <hymn_number></hymn_number>
-  <presentation></presentation>
+  <presentation>V1 C V2 C</presentation>
   <ccli></ccli>
   <capo print="false"></capo>
   <key></key>
@@ -16,7 +16,9 @@
   <theme></theme>
   <tempo></tempo>
   <time_sig></time_sig>
-  <lyrics>.G.       Em.
+  <lyrics>
+[V1]
+.G.       Em.
  I wanna love you
 .C.        D.       G.
      And treat you right
@@ -49,7 +51,7 @@
  
 . Am. Bm. C. D.
  
-[C1]
+[C]
  
 .  C.                                    Am. Bm. C. D.
  I wanna know, wanna know, wanna know now
@@ -62,7 +64,7 @@
  
  vuelve a las estrofa
  
-[C2]
+[V2]
 .  C.                                    Am. Bm. C. D.
  Oh yes, I know, yes I know  Yes I know now
 . Bm.
