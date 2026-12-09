@@ -7,6 +7,643 @@
     "key": "G"
   },
   {
+    "path": "songs/himnario1962/014 Oye la voz, Señor.xlm",
+    "folder": "himnario1962",
+    "title": "014 Oye la voz, Señor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/015 En espíritu unidos.xlm",
+    "folder": "himnario1962",
+    "title": "015 En espíritu unidos",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/021 Cristo Señor.xlm",
+    "folder": "himnario1962",
+    "title": "021 Cristo Señor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/024 Oh Dios mi soberano Rey.xlm",
+    "folder": "himnario1962",
+    "title": "024 Oh Dios mi soberano Rey",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/054 Gloria demos al padre.xlm",
+    "folder": "himnario1962",
+    "title": "054 Gloria demos al padre",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/066 Omnisapiente Dios.xlm",
+    "folder": "himnario1962",
+    "title": "066 Omnisapiente Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/079 Mirando al cielo.xlm",
+    "folder": "himnario1962",
+    "title": "079 Mirando al cielo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/082 Los heraldos celestiales.xlm",
+    "folder": "himnario1962",
+    "title": "082 Los heraldos celestiales",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/098 Ved al divino Salvador.xlm",
+    "folder": "himnario1962",
+    "title": "098 Ved al divino Salvador",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/101 El Señor resucitó.xlm",
+    "folder": "himnario1962",
+    "title": "101 El Señor resucitó",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/117 Aunque sean como grana.xlm",
+    "folder": "himnario1962",
+    "title": "117 Aunque sean como grana",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/118 Dios tu tristeza entiende.xlm",
+    "folder": "himnario1962",
+    "title": "118 Dios tu tristeza entiende",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/119 Cristo es el mejor amigo.xlm",
+    "folder": "himnario1962",
+    "title": "119 Cristo es el mejor amigo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/121Por sobre el goce terrenal.xlm",
+    "folder": "himnario1962",
+    "title": "121Por sobre el goce terrenal",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/143 Desde el glorioso trono.xlm",
+    "folder": "himnario1962",
+    "title": "143 Desde el glorioso trono",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/148 Digno eres, oh Jesús.xlm",
+    "folder": "himnario1962",
+    "title": "148 Digno eres, oh Jesús",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/150 Cristo si gozo al pecho da.xlm",
+    "folder": "himnario1962",
+    "title": "150 Cristo si gozo al pecho da",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/151 Cuán dulce el nombre de Jesús.xlm",
+    "folder": "himnario1962",
+    "title": "151 Cuán dulce el nombre de Jesús",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/159 ¡Oh si pudiera yo contar!.xlm",
+    "folder": "himnario1962",
+    "title": "159 ¡Oh si pudiera yo contar!",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/160 Tiempo es de que en gloria venga Cristo.xlm",
+    "folder": "himnario1962",
+    "title": "160 Tiempo es de que en gloria venga Cristo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/162 Viene otra vez nuestro salvador.xlm",
+    "folder": "himnario1962",
+    "title": "162 Viene otra vez nuestro salvador",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/182 Cantare cantare.xlm",
+    "folder": "himnario1962",
+    "title": "182 Cantare cantare",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/184 Por mil arpas.xlm",
+    "folder": "himnario1962",
+    "title": "184 Por mil arpas",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/186 Bellas canciones perennes.xlm",
+    "folder": "himnario1962",
+    "title": "186 Bellas canciones perennes",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/207 Cristo, el Pastor divino.xlm",
+    "folder": "himnario1962",
+    "title": "207 Cristo, el Pastor divino",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/230 Cuando vengas.xlm",
+    "folder": "himnario1962",
+    "title": "230 Cuando vengas",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/232 Oh mi Dios.xlm",
+    "folder": "himnario1962",
+    "title": "232 Oh mi Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/276 Mi amor y vida doy a ti.xlm",
+    "folder": "himnario1962",
+    "title": "276 Mi amor y vida doy a ti",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/300 Ni fama, mi ciencia.xlm",
+    "folder": "himnario1962",
+    "title": "300 Ni fama, mi ciencia",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/302 Quién es aquel que viene.xlm",
+    "folder": "himnario1962",
+    "title": "302 Quién es aquel que viene",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/311 Solemne me es saber.xlm",
+    "folder": "himnario1962",
+    "title": "311 Solemne me es saber",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/313 Mas alla en la excelsa patria.xlm",
+    "folder": "himnario1962",
+    "title": "313 Mas alla en la excelsa patria",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/337 Cristo tu prometes.xlm",
+    "folder": "himnario1962",
+    "title": "337 Cristo tu prometes",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/339 Primero ore por luz.xlm",
+    "folder": "himnario1962",
+    "title": "339 Primero ore por luz",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/340 Bendiciones ricas.xlm",
+    "folder": "himnario1962",
+    "title": "340 Bendiciones ricas",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/347 Sol de mi ser.xlm",
+    "folder": "himnario1962",
+    "title": "347 Sol de mi ser",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/388 Soy peregrino aqui.xlm",
+    "folder": "himnario1962",
+    "title": "388 Soy peregrino aqui",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/395 La cruz no es mayor.xlm",
+    "folder": "himnario1962",
+    "title": "395 La cruz no es mayor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/415 Donde me guíe, seguiré.xlm",
+    "folder": "himnario1962",
+    "title": "415 Donde me guíe, seguiré",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/427 Oyes cómo Jesucristo.xlm",
+    "folder": "himnario1962",
+    "title": "427 Oyes cómo Jesucristo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/435 Cuan firme es de tu iglesia.xlm",
+    "folder": "himnario1962",
+    "title": "435 Cuan firme es de tu iglesia",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/478 Obediente a tu mandato.xlm",
+    "folder": "himnario1962",
+    "title": "478 Obediente a tu mandato",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/490 Jubilosas nuestras voces.xlm",
+    "folder": "himnario1962",
+    "title": "490 Jubilosas nuestras voces",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/526 Llegaremos al hogar.xlm",
+    "folder": "himnario1962",
+    "title": "526 Llegaremos al hogar",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/530 Tierra de la Palestina.xlm",
+    "folder": "himnario1962",
+    "title": "530 Tierra de la Palestina",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/531 La vid y los pámpanos.xlm",
+    "folder": "himnario1962",
+    "title": "531 La vid y los pámpanos",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/532 Caminando, caminando.xlm",
+    "folder": "himnario1962",
+    "title": "532 Caminando, caminando",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/538 La mujer samaritana.xlm",
+    "folder": "himnario1962",
+    "title": "538 La mujer samaritana",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/539 Día de juicio.xlm",
+    "folder": "himnario1962",
+    "title": "539 Día de juicio",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/545 La creación.xlm",
+    "folder": "himnario1962",
+    "title": "545 La creación",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/546 Hay una senda.xlm",
+    "folder": "himnario1962",
+    "title": "546 Hay una senda",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/557 En el valle florece la Rosa.xlm",
+    "folder": "himnario1962",
+    "title": "557 En el valle florece la Rosa",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/559 Qué felicidad!.xlm",
+    "folder": "himnario1962",
+    "title": "559 Qué felicidad!",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/561 Jerusalén la hermosa.xlm",
+    "folder": "himnario1962",
+    "title": "561 Jerusalén la hermosa",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/564 Vamos a segar.xlm",
+    "folder": "himnario1962",
+    "title": "564 Vamos a segar",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/566 ¡Oh, ven sin tardar!.xlm",
+    "folder": "himnario1962",
+    "title": "566 ¡Oh, ven sin tardar!",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/569 Maravillosa gracia.xlm",
+    "folder": "himnario1962",
+    "title": "569 Maravillosa gracia",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/571 Bendiciones, cuántas tienes ya!.xlm",
+    "folder": "himnario1962",
+    "title": "571 Bendiciones, cuántas tienes ya!",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/574 Soy feliz.xlm",
+    "folder": "himnario1962",
+    "title": "574 Soy feliz",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/575 Es todo para mí.xlm",
+    "folder": "himnario1962",
+    "title": "575 Es todo para mí",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/576 El canto de los ángeles.xlm",
+    "folder": "himnario1962",
+    "title": "576 El canto de los ángeles",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/580 Entenderemos nuestras angustias.xlm",
+    "folder": "himnario1962",
+    "title": "580 Entenderemos nuestras angustias",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/584 El Lirio de los valles.xlm",
+    "folder": "himnario1962",
+    "title": "584 El Lirio de los valles",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/593 Mi culpa él llevó.xlm",
+    "folder": "himnario1962",
+    "title": "593 Mi culpa él llevó",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/598 Ya salvo soy.xlm",
+    "folder": "himnario1962",
+    "title": "598 Ya salvo soy",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/605 El que habita al abrigo de Dios.xlm",
+    "folder": "himnario1962",
+    "title": "605 El que habita al abrigo de Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/606 A tu lado quiero andar.xlm",
+    "folder": "himnario1962",
+    "title": "606 A tu lado quiero andar",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/610 Yo soy un pobre peregrino.xlm",
+    "folder": "himnario1962",
+    "title": "610 Yo soy un pobre peregrino",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/613 Ciertamente el bien de Dios.xlm",
+    "folder": "himnario1962",
+    "title": "613 Ciertamente el bien de Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/615 Ven en pos de mí.xlm",
+    "folder": "himnario1962",
+    "title": "615 Ven en pos de mí",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/617 Te exaltaré, mí Dios, mi Rey.xlm",
+    "folder": "himnario1962",
+    "title": "617 Te exaltaré, mí Dios, mi Rey",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/619 En la vergonzosa cruz.xlm",
+    "folder": "himnario1962",
+    "title": "619 En la vergonzosa cruz",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/621 El ciego Bartimeo.xlm",
+    "folder": "himnario1962",
+    "title": "621 El ciego Bartimeo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/623 Lo entenderemos más allá.xlm",
+    "folder": "himnario1962",
+    "title": "623 Lo entenderemos más allá",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/626 La pérdida más grande.xlm",
+    "folder": "himnario1962",
+    "title": "626 La pérdida más grande",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/627 Soy la triste oveja.xlm",
+    "folder": "himnario1962",
+    "title": "627 Soy la triste oveja",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/629 Un nombre nuevo en la gloría.xlm",
+    "folder": "himnario1962",
+    "title": "629 Un nombre nuevo en la gloría",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/630 Mi pequeño corazón.xlm",
+    "folder": "himnario1962",
+    "title": "630 Mi pequeño corazón",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/632 Sólo el poder de Dios.xlm",
+    "folder": "himnario1962",
+    "title": "632 Sólo el poder de Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/633 Ven amigo a Jesús.xlm",
+    "folder": "himnario1962",
+    "title": "633 Ven amigo a Jesús",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/635 Nadie pudo amarme como Cristo.xlm",
+    "folder": "himnario1962",
+    "title": "635 Nadie pudo amarme como Cristo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/636 Cristo es la peña de Horeb.xlm",
+    "folder": "himnario1962",
+    "title": "636 Cristo es la peña de Horeb",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/644 Estamos tristes.xlm",
+    "folder": "himnario1962",
+    "title": "644 Estamos tristes",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/648 Buscad primero el reino de Dios.xlm",
+    "folder": "himnario1962",
+    "title": "648 Buscad primero el reino de Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/655 Hermoso país.xlm",
+    "folder": "himnario1962",
+    "title": "655 Hermoso país",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/659 En la nueva Jerusalén.xlm",
+    "folder": "himnario1962",
+    "title": "659 En la nueva Jerusalén",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/661 La gracia que me levantó.xlm",
+    "folder": "himnario1962",
+    "title": "661 La gracia que me levantó",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/667 En pecados y temor.xlm",
+    "folder": "himnario1962",
+    "title": "667 En pecados y temor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/669 Victoria en Cristo.xlm",
+    "folder": "himnario1962",
+    "title": "669 Victoria en Cristo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/673 Su gracia es mayor.xlm",
+    "folder": "himnario1962",
+    "title": "673 Su gracia es mayor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/675 A la imagen de Dios copy.xlm",
+    "folder": "himnario1962",
+    "title": "675 A la imagen de Dios",
+    "author": "",
+    "key": ""
+  },
+  {
     "path": "songs/himnario1962/675 A la imagen de Dios.xlm",
     "folder": "himnario1962",
     "title": "675 A la imagen de Dios",
@@ -14,9 +651,135 @@
     "key": ""
   },
   {
+    "path": "songs/himnario1962/676 La ventana al cielo.xlm",
+    "folder": "himnario1962",
+    "title": "676 La ventana al cielo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/678 Ven a los pies de Jesús.xlm",
+    "folder": "himnario1962",
+    "title": "678 Ven a los pies de Jesús",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/679 Qué bella historia copy.xlm",
+    "folder": "himnario1962",
+    "title": "679 Qué bella historia",
+    "author": "",
+    "key": ""
+  },
+  {
     "path": "songs/himnario1962/679 Qué bella historia.xlm",
     "folder": "himnario1962",
     "title": "679 Qué bella historia",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/681 Más profundo.xlm",
+    "folder": "himnario1962",
+    "title": "681 Más profundo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/683 Mi tierno Jesús.xlm",
+    "folder": "himnario1962",
+    "title": "683 Mi tierno Jesús",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/688 Al amparo de la roca salvo estoy.xlm",
+    "folder": "himnario1962",
+    "title": "688 Al amparo de la roca salvo estoy",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/689 Si en verdad eres salvo.xlm",
+    "folder": "himnario1962",
+    "title": "689 Si en verdad eres salvo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/690 El gran día del juicio.xlm",
+    "folder": "himnario1962",
+    "title": "690 El gran día del juicio",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/691 Solamente en Cristo.xlm",
+    "folder": "himnario1962",
+    "title": "691 Solamente en Cristo",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/695 Nada té sobre el futuro.xlm",
+    "folder": "himnario1962",
+    "title": "695 Nada té sobre el futuro",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/698 Quédate Señor.xlm",
+    "folder": "himnario1962",
+    "title": "698 Quédate Señor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/703 ¡Qué gozo es caminar con Jesucristo!.xlm",
+    "folder": "himnario1962",
+    "title": "703 ¡Qué gozo es caminar con Jesucristo!",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/705 Dios descendió.xlm",
+    "folder": "himnario1962",
+    "title": "705 Dios descendió",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/708 Demos gracias al Señor.xlm",
+    "folder": "himnario1962",
+    "title": "708 Demos gracias al Señor",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/713 Muéstranos Jesús tu rostro.xlm",
+    "folder": "himnario1962",
+    "title": "713 Muéstranos Jesús tu rostro",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/718 No hay Dios tan grande.xlm",
+    "folder": "himnario1962",
+    "title": "718 No hay Dios tan grande",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/719 No es con espada.xlm",
+    "folder": "himnario1962",
+    "title": "719 No es con espada",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/720 La iglesia sigue caminando.xlm",
+    "folder": "himnario1962",
+    "title": "720 La iglesia sigue caminando",
     "author": "",
     "key": ""
   },

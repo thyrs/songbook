@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths: ['songs/**', 'scripts/build-index.mjs', 'js/opensong.js']
+  pull_request:
+    paths: ['songs/**', 'scripts/**', 'js/**']
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,7 @@ jobs:
       - run: node --test scripts/opensong.test.mjs
       - run: node scripts/build-index.mjs
       - name: Commit songs.json if it changed
+        if: github.event_name != 'pull_request'
         run: |
           if git diff --quiet -- songs.json; then
             echo "songs.json is up to date"

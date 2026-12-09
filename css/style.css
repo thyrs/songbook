@@ -8,9 +8,8 @@
   --card: #ffffff;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #161615; --fg: #ecebe6; --muted: #9a9993; --line: #2e2e2b; --card: #1f1f1d; --accent: #f08a5d; --chord: #f08a5d; }
-}
+:root[data-theme="dark"] { --bg: #161615; --fg: #ecebe6; --muted: #9a9993; --line: #2e2e2b; --card: #1f1f1d; --accent: #f08a5d; --chord: #f08a5d; }
+#theme-toggle { font-size: 1.1rem; padding: 6px 10px; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.4; }
 a { color: inherit; }
