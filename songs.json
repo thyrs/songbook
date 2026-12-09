@@ -1,0 +1,30 @@
+[
+  {
+    "path": "songs/himnario1962/008.xml",
+    "folder": "himnario1962",
+    "title": "008 ¡Suenen dulces himnos!",
+    "author": "Isaías 52:9",
+    "key": "G"
+  },
+  {
+    "path": "songs/himnario1962/675 A la imagen de Dios.xlm",
+    "folder": "himnario1962",
+    "title": "675 A la imagen de Dios",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/himnario1962/679 Qué bella historia.xlm",
+    "folder": "himnario1962",
+    "title": "679 Qué bella historia",
+    "author": "",
+    "key": ""
+  },
+  {
+    "path": "songs/personal/bob.xml",
+    "folder": "personal",
+    "title": "i wanna love u",
+    "author": "",
+    "key": ""
+  }
+]

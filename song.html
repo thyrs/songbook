@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Song</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="btn" href="./">← Songs</a>
+    <div style="flex:1">
+      <h1 id="title">Loading…</h1>
+      <p id="meta" class="meta"></p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="group">
+      <button id="btn-chords" class="active" title="Show chords (C)">🎸 Chords</button>
+      <button id="btn-lyrics" title="Lyrics only (C)">📖 Lyrics</button>
+    </div>
+    <span class="sep"></span>
+    <div class="group" title="Transpose">
+      <button id="down">−</button><span id="key-label"></span><button id="up">+</button>
+    </div>
+    <span class="sep"></span>
+    <div class="group" title="Text size">
+      <button id="smaller">A−</button><button id="bigger">A+</button>
+    </div>
+    <span class="sep"></span>
+    <button id="btn-present" class="primary" title="Present (P)">▶ Present</button>
+  </div>
+
+  <div id="error" class="error" hidden></div>
+  <div id="sheet" class="sheet"></div>
+</main>
+
+<div id="present" aria-live="polite">
+  <div class="p-head"><span id="p-title"></span><span id="p-section"></span></div>
+  <div class="p-stage"><div id="p-slide" class="p-slide"></div></div>
+  <div class="p-foot"><span id="p-key"></span><span id="p-count"></span></div>
+  <div id="p-help" class="p-help">→ / Space / clicker: next · ←: back · C: chords · B: black screen · Esc: exit</div>
+</div>
+
+<script type="module">
+  import { parseSong, presentationOrder, transposeChord, prefersFlats, isChord } from './js/opensong.js';
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const path = new URLSearchParams(location.search).get('s') || '';
+  const store = (k, v) => (v === undefined ? localStorage.getItem('songbook.' + k) : localStorage.setItem('songbook.' + k, v));
+
+  const state = {
+    song: null,
+    chords: store('chords') !== 'off',
+    steps: Number(store('transpose:' + path)) || 0,
+    size: Number(store('size')) || 1.1,
+    slides: [],
+    index: 0,
+  };
+
+  // ---------- Rendering ----------
+  const chordHtml = (c) => {
+    if (!isChord(c)) return esc(c);
+    return esc(transposeChord(c, state.steps, prefersFlats(state.song.key || firstChord(), state.steps)));
+  };
+
+  function firstChord() {
+    for (const s of state.song.sections) for (const sl of s.slides) for (const l of sl) {
+      const c = l.type === 'pair' ? l.segments.find((g) => g.chord)?.chord : l.chords?.[0]?.chord;
+      if (c && isChord(c)) return c.replace(/\/.*/, '');
+    }
+    return '';
+  }
+
+  function lineHtml(line) {
+    if (line.type === 'blank') return '<div class="blank"></div>';
+    if (line.type === 'chords') {
+      return `<div class="line chords-only">${line.chords.map((c) => `<span class="seg"><span class="ch">${chordHtml(c.chord)}</span></span>`).join('')}</div>`;
+    }
+    const hasChord = line.segments.some((s) => s.chord);
+    // Split segments into words so a narrow screen only wraps between words,
+    // never in the middle of one ("Bel" / "én").
+    const pieces = [];
+    line.segments.forEach((s, i) => {
+      const text = i === 0 ? s.text.replace(/^ /, '') : s.text;
+      const parts = text.split(/(?<= )/);
+      parts.forEach((t, j) => pieces.push({ chord: j === 0 ? s.chord : '', text: t }));
+    });
+    const words = [];
+    pieces.forEach((p, i) => {
+      if (i === 0 || pieces[i - 1].text.endsWith(' ') || pieces[i - 1].text === '') words.push([]);
+      words[words.length - 1].push(p);
+    });
+    const seg = (p) => `<span class="seg">${hasChord ? `<span class="ch">${chordHtml(p.chord)}</span>` : ''}<span class="ly">${esc(p.text) || ' '}</span></span>`;
+    return `<div class="line">${words.map((w) => `<span class="word">${w.map(seg).join('')}</span>`).join('')}</div>`;
+  }
+
+  const slideHtml = (lines) => lines.map(lineHtml).join('');
+
+  function renderSheet() {
+    const song = state.song;
+    $('sheet').classList.toggle('no-chords', !state.chords);
+    $('sheet').style.setProperty('--sheet-size', state.size + 'rem');
+    $('sheet').innerHTML = song.sections.map((sec) => `
+      <section class="section">
+        ${sec.label ? `<div class="section-label">${esc(sec.label)}</div>` : ''}
+        ${sec.slides.map((sl) => `<div class="slide">${slideHtml(sl)}</div>`).join('')}
+      </section>`).join('');
+    $('btn-chords').classList.toggle('active', state.chords);
+    $('btn-lyrics').classList.toggle('active', !state.chords);
+    $('key-label').textContent = keyLabel();
+  }
+
+  function keyLabel() {
+    const base = state.song.key || firstChord();
+    if (!base) return state.steps ? (state.steps > 0 ? '+' : '') + state.steps : 'Key';
+    return transposeChord(base, state.steps, prefersFlats(base, state.steps));
+  }
+
+  // ---------- Presentation ----------
+  function buildSlides() {
+    state.slides = [];
+    for (const sec of presentationOrder(state.song)) {
+      sec.slides.forEach((lines, i) => state.slides.push({
+        label: sec.label + (sec.slides.length > 1 ? ` (${i + 1}/${sec.slides.length})` : ''),
+        lines,
+      }));
+    }
+  }
+
+  function fit() {
+    const stage = document.querySelector('.p-stage');
+    const slide = $('p-slide');
+    let lo = 12, hi = 140;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      slide.style.fontSize = mid + 'px';
+      const fits = slide.scrollHeight <= stage.clientHeight - 16 && slide.scrollWidth <= stage.clientWidth - 16;
+      fits ? (lo = mid) : (hi = mid);
+    }
+    slide.style.fontSize = lo + 'px';
+  }
+
+  function showSlide() {
+    const s = state.slides[state.index];
+    if (!s) return;
+    $('p-slide').classList.toggle('no-chords', !state.chords);
+    $('p-slide').innerHTML = slideHtml(s.lines);
+    $('p-section').textContent = s.label;
+    $('p-count').textContent = `${state.index + 1} / ${state.slides.length}`;
+    $('p-key').textContent = state.chords ? `Key: ${keyLabel()}` : '';
+    fit();
+  }
+
+  function startPresent() {
+    buildSlides();
+    state.index = 0;
+    $('p-title').textContent = state.song.title;
+    $('present').classList.add('on');
+    $('present').classList.remove('black');
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    showSlide();
+    flashHelp();
+  }
+
+  function stopPresent() {
+    $('present').classList.remove('on');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  const go = (d) => {
+    $('present').classList.remove('black');
+    state.index = Math.max(0, Math.min(state.slides.length - 1, state.index + d));
+    showSlide();
+  };
+
+  let helpTimer;
+  function flashHelp() {
+    $('p-help').classList.add('visible');
+    clearTimeout(helpTimer);
+    helpTimer = setTimeout(() => $('p-help').classList.remove('visible'), 3000);
+  }
+
+  // ---------- Controls ----------
+  function setChords(on) {
+    state.chords = on;
+    store('chords', on ? 'on' : 'off');
+    renderSheet();
+    if ($('present').classList.contains('on')) showSlide();
+  }
+  function transpose(d) {
+    state.steps = (state.steps + d) % 12;
+    store('transpose:' + path, state.steps);
+    renderSheet();
+  }
+  function resize(f) {
+    state.size = Math.min(3, Math.max(0.7, +(state.size * f).toFixed(2)));
+    store('size', state.size);
+    renderSheet();
+  }
+
+  $('btn-chords').onclick = () => setChords(true);
+  $('btn-lyrics').onclick = () => setChords(false);
+  $('up').onclick = () => transpose(1);
+  $('down').onclick = () => transpose(-1);
+  $('bigger').onclick = () => resize(1.12);
+  $('smaller').onclick = () => resize(1 / 1.12);
+  $('btn-present').onclick = startPresent;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const presenting = $('present').classList.contains('on');
+    if (!presenting) {
+      if (e.key === 'p' || e.key === 'P') startPresent();
+      else if (e.key === 'c' || e.key === 'C') setChords(!state.chords);
+      return;
+    }
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': case 'n':
+        go(1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        go(-1); break;
+      case 'Home': state.index = 0; showSlide(); break;
+      case 'End': state.index = state.slides.length - 1; showSlide(); break;
+      case 'c': case 'C': setChords(!state.chords); break;
+      case 'b': case 'B': case '.': $('present').classList.toggle('black'); break;
+      case 'Escape': stopPresent(); break;
+      case '?': case 'h': flashHelp(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  // Tap or click: right two-thirds = next, left third = back. Swipe works too.
+  let touchX = null;
+  $('present').addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  $('present').addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) { go(dx < 0 ? 1 : -1); e.preventDefault(); }
+  });
+  $('present').addEventListener('click', (e) => go(e.clientX < innerWidth / 3 ? -1 : 1));
+  let cursorTimer;
+  $('present').addEventListener('mousemove', () => {
+    $('present').classList.add('show-cursor');
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(() => $('present').classList.remove('show-cursor'), 1500);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && $('present').classList.contains('on')) stopPresent();
+  });
+  addEventListener('resize', () => $('present').classList.contains('on') && fit());
+
+  // ---------- Load ----------
+  try {
+    if (!path.startsWith('songs/') || path.includes('..')) throw new Error('No song selected.');
+    const res = await fetch(path.split('/').map(encodeURIComponent).join('/'));
+    if (!res.ok) throw new Error(`Could not open ${path} (${res.status}).`);
+    const xml = await res.text();
+    const doc = new DOMParser().parseFromString(xml, 'text/xml');
+    if (doc.querySelector('parsererror')) {
+      throw new Error(`${path} is not valid XML. A common cause is a bare "&" in the text: write it as "&amp;".`);
+    }
+    state.song = parseSong(xml);
+    document.title = state.song.title;
+    $('title').textContent = state.song.title;
+    $('meta').textContent = [
+      state.song.author,
+      state.song.timeSig && `${state.song.timeSig}`,
+      state.song.tempo && `${state.song.tempo} bpm`,
+      state.song.capo && `Capo ${state.song.capo}`,
+      ...state.song.info,
+    ].filter(Boolean).join(' · ');
+    renderSheet();
+  } catch (err) {
+    $('title').textContent = 'Song not found';
+    $('error').hidden = false;
+    $('error').textContent = err.message;
+  }
+</script>
+</body>
+</html>
