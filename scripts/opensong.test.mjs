@@ -12,6 +12,11 @@ test('chords land on the column they sit above', () => {
   assert.equal(lineText(line), 'I wanna love you');
 });
 
+test('a song with no lyrics yet still parses', () => {
+  const song = parseSong('<song><title>Empty</title></song>');
+  assert.equal(song.sections.length, 0);
+});
+
 test('every section tag becomes its own section', () => {
   const { sections } = parseLyrics('[V1]\n a\n[C1]\n b\n[C2]\n c\n[B]\n d');
   assert.deepEqual(sections.map((s) => s.label), ['Verse 1', 'Chorus 1', 'Chorus 2', 'Bridge']);
@@ -42,13 +47,14 @@ test('transpose', () => {
   assert.equal(sectionLabel('C'), 'Chorus');
 });
 
+// A song may still be empty (title only, lyrics to come), so this only
+// checks that every file is an OpenSong song the parser can read.
 test('every file in songs/ parses', async () => {
   const dirs = await readdir(new URL('../songs/', import.meta.url), { recursive: true, withFileTypes: true });
   const files = dirs.filter((d) => d.isFile() && !d.name.startsWith('.'));
   assert.ok(files.length > 0);
   for (const f of files) {
     const song = parseSong(await readFile(`${f.parentPath}/${f.name}`, 'utf8'));
-    assert.ok(song.title, f.name);
-    assert.ok(song.sections.length, `${f.name} has sections`);
+    assert.ok(song.title, `${f.name} has a title`);
   }
 });

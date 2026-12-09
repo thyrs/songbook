@@ -21,6 +21,7 @@ async function* walk(dir) {
 
 const songs = [];
 const skipped = [];
+const empty = [];
 for await (const file of walk(songsDir)) {
   const path = relative(root, file).split(sep).join('/');
   let meta;
@@ -30,6 +31,7 @@ for await (const file of walk(songsDir)) {
     skipped.push(path);
     continue;
   }
+  if (!meta.lyrics.trim()) empty.push(path);
   const folder = path.split('/').slice(1, -1).join('/');
   songs.push({
     path,
@@ -45,4 +47,5 @@ songs.sort((a, b) => collator.compare(a.folder, b.folder) || collator.compare(a.
 
 await writeFile(join(root, 'songs.json'), JSON.stringify(songs, null, 2) + '\n');
 console.log(`songs.json: ${songs.length} songs`);
+if (empty.length) console.log(`::warning::Songs with no lyrics yet: ${empty.join(', ')}`);
 if (skipped.length) console.log(`Skipped (not OpenSong songs): ${skipped.join(', ')}`);
