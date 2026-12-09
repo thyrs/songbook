@@ -33,7 +33,18 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   width: 100%; font: inherit; font-size: 1.05rem; padding: 12px 14px; margin: 8px 0 16px;
   border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg);
 }
-.folder h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 24px 0 6px; }
+.folder { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; background: var(--card); overflow: hidden; }
+.folder > summary {
+  list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem;
+}
+.folder > summary::-webkit-details-marker { display: none; }
+.folder > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+.folder[open] > summary::before { transform: rotate(90deg); }
+.folder > summary .n { color: var(--muted); font-weight: 400; margin-left: auto; text-transform: none; letter-spacing: 0; }
+.folder .songs { border-top: 1px solid var(--line); }
+.folder .songs li:last-child a { border-bottom: 0; }
+.songs li a { padding-left: 16px !important; padding-right: 16px !important; }
 .songs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .songs li a { display: flex; gap: 12px; align-items: baseline; padding: 11px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .songs li a:hover { background: var(--card); }
@@ -63,20 +74,22 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 
 /* ---------- Presentation ---------- */
 #present {
-  position: fixed; inset: 0; background: #000; color: #fff; z-index: 10;
+  position: fixed; inset: 0; background: var(--p-bg); color: var(--p-fg); z-index: 10;
   display: none; flex-direction: column; user-select: none; cursor: none;
-  --chord: #ffb38a;
+  --p-bg: #ffffff; --p-fg: #111111; --p-dim: #8a8a8a; --chord: #b4441f;
 }
+:root[data-theme="dark"] #present { --p-bg: #000000; --p-fg: #ffffff; --p-dim: #8a8a8a; --chord: #ffb38a; }
 #present.on { display: flex; }
 #present.show-cursor { cursor: default; }
 #present .p-head, #present .p-foot {
-  display: flex; justify-content: space-between; padding: 12px 24px; font-size: 1rem; color: #8a8a8a; flex: none;
+  display: flex; justify-content: space-between; padding: 12px 24px; font-size: 1rem; color: var(--p-dim); flex: none;
 }
 #present .p-stage { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 0 4vw; }
 #present .p-slide { line-height: 1.25; text-align: center; }
 #present .p-slide .line { justify-content: center; flex-wrap: nowrap; }
+#present.black { background: #000; }
 #present.black .p-stage, #present.black .p-head, #present.black .p-foot { visibility: hidden; }
-#present .p-help { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); background: #222; color: #ddd; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; opacity: 0; transition: opacity .4s; pointer-events: none; }
+#present .p-help { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); background: #222; color: #ddd; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; white-space: nowrap; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #present .p-help.visible { opacity: 1; }
 
 @media print {
