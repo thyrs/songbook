@@ -50,9 +50,12 @@
       if (!folders.has(s.folder)) folders.set(s.folder, []);
       folders.get(s.folder).push(s);
     }
+    // One dropdown per folder. Closed by default, remembered per device;
+    // all folders with matches open while searching.
+    const open = new Set(JSON.parse(localStorage.getItem('songbook.openFolders') || '[]'));
     $('library').innerHTML = [...folders].map(([folder, list]) => `
-      <section class="folder">
-        <h2>${esc(folder || 'Songs')} <span>· ${list.length}</span></h2>
+      <details class="folder" data-folder="${esc(folder)}" ${q || open.has(folder) || folders.size === 1 ? 'open' : ''}>
+        <summary>${esc(folder || 'Songs')}<span class="n">${list.length} song${list.length === 1 ? '' : 's'}</span></summary>
         <ul class="songs">${list.map((s) => `
           <li><a href="song.html?s=${encodeURIComponent(s.path)}">
             <span class="title">${esc(s.title)}</span>
@@ -60,7 +63,13 @@
             <span class="key">${esc(s.key || '')}</span>
           </a></li>`).join('')}
         </ul>
-      </section>`).join('') || '<p class="muted">No songs match.</p>';
+      </details>`).join('') || '<p class="muted">No songs match.</p>';
+    if (!q) {
+      $('library').querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => {
+        const names = [...$('library').querySelectorAll('details[open]')].map((x) => x.dataset.folder);
+        localStorage.setItem('songbook.openFolders', JSON.stringify(names));
+      }));
+    }
     $('count').textContent = `${hits.length} of ${songs.length} songs`;
   }
 
@@ -74,7 +83,7 @@
       history.replaceState(null, '', e.target.value ? `?q=${encodeURIComponent(e.target.value)}` : location.pathname);
     });
     $('search').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') document.querySelector('.songs a')?.click();
+      if (e.key === 'Enter') document.querySelector('details[open] .songs a')?.click();
     });
   } catch (err) {
     $('error').hidden = false;

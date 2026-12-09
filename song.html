@@ -43,7 +43,7 @@
   <div class="p-head"><span id="p-title"></span><span id="p-section"></span></div>
   <div class="p-stage"><div id="p-slide" class="p-slide"></div></div>
   <div class="p-foot"><span id="p-key"></span><span id="p-count"></span></div>
-  <div id="p-help" class="p-help">→ / Space / clicker: next · ←: back · C: chords · B: black screen · Esc: exit</div>
+  <div id="p-help" class="p-help">→ / Space / clicker: next · ←: back · C: chords · T: light/dark · B: black screen · Esc: exit</div>
 </div>
 
 <script type="module">
@@ -234,6 +234,7 @@
       case 'Home': state.index = 0; showSlide(); break;
       case 'End': state.index = state.slides.length - 1; showSlide(); break;
       case 'c': case 'C': setChords(!state.chords); break;
+      case 't': case 'T': document.getElementById('theme-toggle').click(); break;
       case 'b': case 'B': case '.': $('present').classList.toggle('black'); break;
       case 'Escape': stopPresent(); break;
       case '?': case 'h': flashHelp(); break;

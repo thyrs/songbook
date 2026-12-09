@@ -23,12 +23,12 @@ The `<presentation>` field (for example `V1 C V2 C`) sets the slide order in pre
 
 ## Using it
 
-- **Home page**: search by title, number, author or folder. Enter opens the first match.
+- **Home page**: one dropdown per folder (remembers which are open). Search by title, number, author or folder; Enter opens the first match. 🌙/☀️ switches light/dark.
 - **Song page**: chords or lyrics only, transpose (− / +), text size, print (two columns).
 - **Present** (or press `P`): full screen, one section per slide, text sized to fill the screen.
   - Next: → ↓ Space Enter PageDown (presentation clickers send PageDown) or click/swipe
   - Back: ← ↑ PageUp Backspace
-  - `C` chords on/off · `B` black screen · `Home`/`End` first/last · `Esc` exit
+  - `C` chords on/off · `T` light/dark · `B` black screen · `Home`/`End` first/last · `Esc` exit
 
 ## Development
 
