@@ -30,6 +30,21 @@ The `<presentation>` field (for example `V1 C V2 C`) sets the slide order in pre
   - Back: ← ↑ PageUp Backspace
   - `C` chords on/off · `T` light/dark · `B` black screen · `Home`/`End` first/last · `Esc` exit
 
+## Files
+
+| File | What it is for |
+| --- | --- |
+| `songs/` | The songs, one folder per group |
+| `songs.json` | The song list. Generated: do not edit it by hand |
+| `index.html`, `song.html`, `css/`, `js/` | The website |
+| `scripts/` | Song list builder and tests |
+| `AGENTS.md` | Project profile, permissions and rules for AI agents |
+| `pendings.md` | Tasks, decisions and dates |
+| `issues.md` | Bugs and improvements |
+| `inputs/` | Raw files to process. Not in git |
+
 ## Development
+
+To try the site on your computer, run `python -m http.server` in this folder and open http://localhost:8000. Opening `index.html` directly does not work.
 
 `node --test scripts/opensong.test.mjs` runs the parser tests. No build step: the site is plain HTML and JavaScript.
